@@ -1,0 +1,9 @@
+apiVersion: configuration.konghq.com/v1
+kind: KongPlugin
+metadata:
+  name: rl-example
+plugin: rate-limiting
+config:
+  minute: 5
+  hour: 20
+  policy: local

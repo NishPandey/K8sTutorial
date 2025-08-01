@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: my-ingress
+  annotations:
+    konghq.com/strip-path: “true”
+    konghq.com/plugins: rl-example
+spec:
+  ingressClassName: kong
+  rules:
+  - http:
+      paths:
+      - path: /hellov1
+        pathType: Prefix
+        backend:
+          service:
+            name: hello
+            port:
+              number: 80
+      - path: /php
+        pathType: Prefix
+        backend:
+          service:
+            name: php-apache
+            port:
+              number: 80
